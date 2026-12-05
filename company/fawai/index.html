@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fawai-avatar · 本机操作型 AI 分身 - 成都智臻善算</title>
+    <meta name="description" content="fawai-avatar：本机操作型 AI 分身。观察、规划、执行，改文件、跑命令；数据默认留在本机。开源仓库与安装包见 GitHub。">
+    <script src="https://cdn.tailwindcss.com/3.3.3"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ink: #07171b;
+            --ink-2: #0d2a31;
+            --jade: #2f9e8f;
+            --jade-bright: #3db8a6;
+            --jade-deep: #1f6f64;
+            --sand: #f3f6f5;
+            --paper: #fbfcfc;
+            --line: #d7e2df;
+            --muted: #5b6e6a;
+            --text: #142428;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: var(--text);
+            background: var(--sand);
+            scroll-behavior: smooth;
+        }
+
+        .font-display {
+            font-family: 'Noto Serif SC', 'Songti SC', serif;
+        }
+
+        .hero {
+            min-height: 72vh;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(ellipse 70% 55% at 78% 42%, rgba(47, 158, 143, 0.22) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 40% at 12% 80%, rgba(61, 184, 166, 0.12) 0%, transparent 50%),
+                linear-gradient(155deg, #07171b 0%, #0d2a31 48%, #12343c 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 5.5rem;
+            padding-bottom: 4rem;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, black 20%, transparent 75%);
+            pointer-events: none;
+        }
+
+        .hero-orb {
+            position: absolute;
+            width: min(48vw, 460px);
+            height: min(48vw, 460px);
+            right: -4%;
+            top: 16%;
+            border-radius: 50%;
+            border: 1px solid rgba(61, 184, 166, 0.28);
+            box-shadow:
+                inset 0 0 80px rgba(47, 158, 143, 0.12),
+                0 0 120px rgba(47, 158, 143, 0.08);
+            animation: pulse-ring 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulse-ring {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.04); opacity: 1; }
+        }
+
+        @keyframes rise-in {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .rise {
+            opacity: 0;
+            animation: rise-in 0.8s ease forwards;
+        }
+
+        .rise-d1 { animation-delay: 0.08s; }
+        .rise-d2 { animation-delay: 0.2s; }
+        .rise-d3 { animation-delay: 0.34s; }
+        .rise-d4 { animation-delay: 0.48s; }
+
+        .section-padding { padding: 5rem 0; }
+
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--jade-deep);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-kicker::before {
+            content: '';
+            width: 1.5rem;
+            height: 2px;
+            background: var(--jade);
+        }
+
+        .card-lift {
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+            border: 1px solid var(--line);
+            background: var(--paper);
+        }
+
+        .card-lift:hover {
+            transform: translateY(-6px);
+            border-color: rgba(47, 158, 143, 0.45);
+            box-shadow: 0 18px 40px rgba(7, 23, 27, 0.08);
+        }
+
+        .btn-jade {
+            background: var(--jade);
+            color: #fff;
+            transition: background 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 10px 28px rgba(47, 158, 143, 0.28);
+        }
+
+        .btn-jade:hover {
+            background: var(--jade-bright);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #fff;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .hero-pill {
+            padding: 0.28rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(61, 184, 166, 0.35);
+            background: rgba(61, 184, 166, 0.1);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        .hero-shot {
+            margin: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.38);
+            background: #eef3f2;
+        }
+
+        .hero-shot img {
+            display: block;
+            width: 100%;
+            height: min(52vh, 440px);
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .hero-shot figcaption {
+            padding: 0.55rem 0.9rem;
+            background: #0d2a31;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 13px;
+            letter-spacing: 0.04em;
+        }
+
+        .shot-media {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            max-height: 420px;
+            background: #e7eeec;
+            overflow: hidden;
+        }
+
+        .shot-media img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .path-tag {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.04em;
+            font-size: 12px;
+            color: var(--jade-deep);
+            background: #e8f3f1;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 768px) {
+            .section-padding { padding: 3.5rem 0; }
+            .hero { min-height: auto; padding-top: 5.5rem; }
+            .hero-shot img { height: 240px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .rise, .hero-orb { animation: none; opacity: 1; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="fixed top-0 inset-x-0 z-50 border-b border-white/10"
+            style="background: rgba(7, 23, 27, 0.82); backdrop-filter: blur(12px);">
+        <div class="container mx-auto max-w-6xl px-6 py-3.5 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2.5 no-underline text-white">
+                <div class="w-9 h-9 rounded-lg flex items-center justify-center"
+                     style="background: linear-gradient(145deg, var(--jade), var(--jade-deep));">
+                    <span class="font-display text-white text-base font-bold leading-none">臻</span>
+                </div>
+                <div class="leading-tight">
+                    <div class="font-display text-[15px] font-bold tracking-wide">fawai-avatar</div>
+                    <div class="text-[11px] text-white/55 tracking-wider">智臻善算 · 开源分身</div>
+                </div>
+            </a>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span class="path-tag hidden sm:inline">/fawai/</span>
+                <a href="https://github.com/yinshunyao/fawai-avatar" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-white border border-white/15 hover:border-white/35">
+                    <i class="fab fa-github" aria-hidden="true"></i><span class="hidden sm:inline">GitHub</span>
+                </a>
+                <a href="/" class="inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium text-white/80 hover:text-white">
+                    返回主页
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero text-white">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-orb" aria-hidden="true"></div>
+        <div class="container mx-auto max-w-6xl px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <p class="rise rise-d1 text-sm font-semibold tracking-[0.18em] text-[var(--jade-bright)] mb-3">OPEN SOURCE · LOCAL AGENT</p>
+                    <h1 class="rise rise-d2 font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide mb-4">
+                        fawai-avatar
+                    </h1>
+                    <p class="rise rise-d2 text-xl sm:text-2xl font-semibold text-white/90 mb-4 leading-snug">
+                        本机操作型 AI 分身
+                    </p>
+                    <div class="rise rise-d2 flex flex-wrap gap-2 mb-5">
+                        <span class="hero-pill">本机干活</span>
+                        <span class="hero-pill">数据留本地</span>
+                        <span class="hero-pill">计划 · 反省 · 复盘</span>
+                    </div>
+                    <p class="rise rise-d3 text-base md:text-lg text-white/70 leading-relaxed mb-8 max-w-xl">
+                        不只是聊天。它在你的电脑上观察、规划、执行，把任务做完——读写工作区、跑命令、必要时点界面。对话与知识库默认落在本机。
+                    </p>
+                    <div class="rise rise-d4 flex flex-wrap gap-3">
+                        <a href="https://github.com/yinshunyao/fawai-avatar" target="_blank" rel="noopener noreferrer"
+                           class="btn-jade inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-[15px]">
+                            <i class="fab fa-github" aria-hidden="true"></i>打开 GitHub
+                        </a>
+                        <a href="https://github.com/yinshunyao/fawai-avatar/releases" target="_blank" rel="noopener noreferrer"
+                           class="btn-ghost inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-[15px]">
+                            下载安装包 <i class="fas fa-download text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+                <figure class="hero-shot rise rise-d3">
+                    <img src="/site-media/fawai-steps.jpg" width="1440" height="1357"
+                         alt="fawai-avatar 会话：规划与执行步骤流直接出现在对话里">
+                    <figcaption>对话里直接看规划与执行，而不是黑盒等结果</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-[var(--paper)]">
+        <div class="container mx-auto max-w-6xl px-6">
+            <div class="max-w-2xl mb-10 reveal">
+                <div class="section-kicker">Why fawai</div>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-[var(--ink)] mb-3">三条卖点</h2>
+                <p class="text-lg text-[var(--muted)] leading-relaxed">聊天结束之处，正是 fawai-avatar 开始执行之处。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="card-lift rounded-2xl p-7 reveal">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white"
+                         style="background: var(--jade-deep);"><i class="fas fa-laptop-code"></i></div>
+                    <h3 class="text-xl font-semibold mb-2">本机干活</h3>
+                    <p class="text-[var(--muted)] text-[15px] leading-relaxed">
+                        读写工作区、跑 shell、检索与改代码；有桌面时可截屏与操控（能力按平台自动裁剪）。
+                    </p>
+                </article>
+                <article class="card-lift rounded-2xl p-7 reveal">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white"
+                         style="background: var(--ink-2);"><i class="fas fa-shield-halved"></i></div>
+                    <h3 class="text-xl font-semibold mb-2">数据留本地</h3>
+                    <p class="text-[var(--muted)] text-[15px] leading-relaxed">
+                        对话、任务轨迹、个人知识库默认落在本机；手机同网打开 PWA 即可遥控会话。
+                    </p>
+                </article>
+                <article class="card-lift rounded-2xl p-7 reveal">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white"
+                         style="background: var(--jade-deep);"><i class="fas fa-diagram-project"></i></div>
+                    <h3 class="text-xl font-semibold mb-2">越跑越稳</h3>
+                    <p class="text-[var(--muted)] text-[15px] leading-relaxed">
+                        复杂任务可拆计划图；失败会反省换道；结束后可复盘，勾选后再改 Skill / 规则 / 代码。
+                    </p>
+                </article>
+            </div>
+            <p class="mt-8 text-sm text-[var(--muted)] leading-relaxed max-w-3xl reveal">
+                边界：手机端是会话入口，不是手机本机操控端。后台编码与文件闭环已可用；任意桌面 App 的「点哪都准」仍在加深。
+            </p>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: var(--sand);">
+        <div class="container mx-auto max-w-6xl px-6">
+            <div class="max-w-2xl mb-10 reveal">
+                <div class="section-kicker">Product shots</div>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-[var(--ink)] mb-3">界面一览</h2>
+                <p class="text-lg text-[var(--muted)] leading-relaxed">本机 PWA 实拍：会话、记忆与复盘。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media">
+                        <img src="/site-media/fawai-sessions.jpg" width="1440" height="1357" alt="会话列表" loading="lazy">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-semibold mb-2">会话与跨端</h3>
+                        <p class="text-[var(--muted)] text-[14px] leading-relaxed">本机网关 + 局域网 PWA；任务线程、用量与状态一目了然。</p>
+                    </div>
+                </article>
+                <article class="card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media">
+                        <img src="/site-media/fawai-memory.jpg" width="1440" height="1357" alt="记忆缓冲" loading="lazy">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-semibold mb-2">个人知识库</h3>
+                        <p class="text-[var(--muted)] text-[14px] leading-relaxed">缓冲待确认 → 入库；记忆与任务默认留在你的机器上。</p>
+                    </div>
+                </article>
+                <article class="card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media">
+                        <img src="/site-media/fawai-review.jpg" width="1440" height="1357" alt="任务复盘" loading="lazy">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-semibold mb-2">任务复盘</h3>
+                        <p class="text-[var(--muted)] text-[14px] leading-relaxed">按机制找根因，勾选后再改 Skill / 规则 / 代码。</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-[var(--paper)]">
+        <div class="container mx-auto max-w-6xl px-6">
+            <div class="rounded-2xl p-8 md:p-10 text-white reveal"
+                 style="background: linear-gradient(135deg, #07171b, #12343c);">
+                <h2 class="font-display text-2xl md:text-3xl font-bold mb-3">从 GitHub 开始</h2>
+                <p class="text-white/65 mb-6 max-w-2xl leading-relaxed">
+                    仓库含文档、安装包与三端构建说明。相关开源：fawai_lore（个人知识库）、fawai_shovels（脚本铲子）。
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://github.com/yinshunyao/fawai-avatar" target="_blank" rel="noopener noreferrer"
+                       class="btn-jade inline-flex items-center gap-2 px-5 py-3 rounded-lg font-semibold text-[14px]">
+                        <i class="fab fa-github" aria-hidden="true"></i>yinshunyao/fawai-avatar
+                    </a>
+                    <a href="https://github.com/yinshunyao/fawai-avatar/releases" target="_blank" rel="noopener noreferrer"
+                       class="btn-ghost inline-flex items-center px-5 py-3 rounded-lg font-semibold text-[14px]">Releases</a>
+                    <a href="https://github.com/yinshunyao/fawai_lore" target="_blank" rel="noopener noreferrer"
+                       class="btn-ghost inline-flex items-center px-5 py-3 rounded-lg font-semibold text-[14px]">fawai_lore</a>
+                    <a href="https://github.com/yinshunyao/fawai_shovels" target="_blank" rel="noopener noreferrer"
+                       class="btn-ghost inline-flex items-center px-5 py-3 rounded-lg font-semibold text-[14px]">fawai_shovels</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="pt-10 pb-6 text-[#9bb0ab]" style="background: var(--ink);">
+        <div class="container mx-auto max-w-6xl px-6 text-center text-sm space-y-2">
+            <p>
+                <a href="/" class="text-[#c5d4d0] hover:text-white no-underline">成都智臻善算科技有限公司</a>
+                · 开源宣传页 <span class="text-[var(--jade-bright)]">/fawai/</span>
+            </p>
+            <p>
+                <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"
+                   style="color: #c5d4d0; text-decoration: none;">蜀ICP备2024076719号-1</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        var revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            revealEls.forEach(function (el) { io.observe(el); });
+        } else {
+            revealEls.forEach(function (el) { el.classList.add('visible'); });
+        }
+    </script>
+</body>
+</html>

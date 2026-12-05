@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成都智臻善算科技有限公司 - AI应用系统定制 · fawai-avatar</title>
+    <meta name="description" content="成都智臻善算科技有限公司：标注演示 /ls/，视觉货架 /cv/，需求智能分析 /or/，VoiceFix 云端配音 /vf/，HTTPS 证书运维 /cert/；开源本机操作分身 fawai-avatar。">
+    <script src="https://cdn.tailwindcss.com/3.3.3"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ink: #07171b;
+            --ink-2: #0d2a31;
+            --jade: #2f9e8f;
+            --jade-bright: #3db8a6;
+            --jade-deep: #1f6f64;
+            --sand: #f3f6f5;
+            --paper: #fbfcfc;
+            --line: #d7e2df;
+            --muted: #5b6e6a;
+            --text: #142428;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: var(--text);
+            background: var(--sand);
+            scroll-behavior: smooth;
+        }
+
+        .font-display {
+            font-family: 'Noto Serif SC', 'Songti SC', serif;
+        }
+
+        .nav-fixed {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .nav-scrolled {
+            background: rgba(251, 252, 252, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom-color: var(--line);
+            box-shadow: 0 8px 30px rgba(7, 23, 27, 0.06);
+        }
+
+        #navbar:not(.nav-scrolled) .nav-brand,
+        #navbar:not(.nav-scrolled) a.nav-link,
+        #navbar:not(.nav-scrolled) .nav-trigger,
+        #navbar:not(.nav-scrolled) #mobileMenuBtn {
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        #navbar:not(.nav-scrolled) a.nav-link:hover,
+        #navbar:not(.nav-scrolled) .nav-item:hover > .nav-trigger,
+        #navbar:not(.nav-scrolled) .nav-item.is-open > .nav-trigger {
+            color: var(--jade-bright);
+        }
+
+        #navbar.nav-scrolled .nav-brand {
+            color: var(--ink);
+        }
+
+        #navbar.nav-scrolled a.nav-link,
+        #navbar.nav-scrolled .nav-trigger {
+            color: #3a4f4a;
+        }
+
+        #navbar.nav-scrolled a.nav-link:hover,
+        #navbar.nav-scrolled .nav-item:hover > .nav-trigger,
+        #navbar.nav-scrolled .nav-item.is-open > .nav-trigger {
+            color: var(--jade-deep);
+        }
+
+        #navbar.nav-scrolled #mobileMenuBtn {
+            color: #3a4f4a;
+        }
+
+        .nav-desktop {
+            gap: 0.35rem;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link,
+        .nav-trigger {
+            position: relative;
+            letter-spacing: 0.06em;
+        }
+
+        .nav-link::after,
+        .nav-trigger::after {
+            content: '';
+            position: absolute;
+            left: 0.85rem;
+            right: 0.85rem;
+            bottom: 0.28rem;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--jade-bright), transparent);
+            transform: scaleX(0);
+            opacity: 0;
+            transition: transform 0.28s ease, opacity 0.28s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-item:hover > .nav-trigger::after,
+        .nav-item.is-open > .nav-trigger::after {
+            transform: scaleX(1);
+            opacity: 0.9;
+        }
+
+        .nav-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: none;
+            border: 0;
+            cursor: pointer;
+            font: inherit;
+            padding: 0.65rem 1.05rem;
+            white-space: nowrap;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+        }
+
+        a.nav-link {
+            padding: 0.65rem 1.05rem;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+        }
+
+        #navbar:not(.nav-scrolled) .nav-item:hover > .nav-trigger,
+        #navbar:not(.nav-scrolled) .nav-item.is-open > .nav-trigger,
+        #navbar:not(.nav-scrolled) a.nav-link:hover {
+            text-shadow: 0 0 18px rgba(61, 184, 166, 0.45);
+        }
+
+        .nav-trigger .nav-caret {
+            font-size: 0.62rem;
+            opacity: 0.72;
+            transition: transform 0.28s ease, color 0.2s ease;
+        }
+
+        .nav-item.is-open > .nav-trigger .nav-caret {
+            transform: rotate(180deg);
+            color: var(--jade-bright);
+        }
+
+        .nav-dropdown {
+            position: absolute;
+            top: calc(100% + 2px);
+            left: 50%;
+            transform: translateX(-50%) translateY(10px) scale(0.98);
+            min-width: 13.5rem;
+            padding: 0.55rem;
+            border-radius: 4px;
+            border: 1px solid rgba(61, 184, 166, 0.38);
+            background:
+                linear-gradient(180deg, rgba(61, 184, 166, 0.12), transparent 38%),
+                rgba(7, 23, 27, 0.62);
+            backdrop-filter: blur(14px) saturate(1.25);
+            -webkit-backdrop-filter: blur(14px) saturate(1.25);
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+                0 18px 48px rgba(0, 0, 0, 0.38),
+                0 0 28px rgba(47, 158, 143, 0.18);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+            z-index: 1100;
+            overflow: hidden;
+        }
+
+        .nav-dropdown::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -12px;
+            height: 12px;
+        }
+
+        .nav-dropdown::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(
+                110deg,
+                transparent 0%,
+                transparent 40%,
+                rgba(255, 255, 255, 0.08) 50%,
+                transparent 60%,
+                transparent 100%
+            );
+            background-size: 220% 100%;
+            opacity: 0.55;
+            animation: nav-sheen 3.6s ease-in-out infinite;
+        }
+
+        .nav-dropdown-frame {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+
+        .nav-dropdown-frame::before,
+        .nav-dropdown-frame::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-color: var(--jade-bright);
+            border-style: solid;
+            opacity: 0.85;
+        }
+
+        .nav-dropdown-frame::before {
+            top: 4px;
+            left: 4px;
+            border-width: 1px 0 0 1px;
+        }
+
+        .nav-dropdown-frame::after {
+            right: 4px;
+            bottom: 4px;
+            border-width: 0 1px 1px 0;
+        }
+
+        @keyframes nav-sheen {
+            0%, 100% { background-position: 120% 0; }
+            50% { background-position: -20% 0; }
+        }
+
+        @keyframes nav-item-in {
+            from { opacity: 0; transform: translateX(-8px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .nav-item.is-open > .nav-dropdown {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+
+        .nav-dropdown a {
+            position: relative;
+            z-index: 1;
+            display: block;
+            padding: 0.7rem 0.95rem;
+            border-radius: 2px;
+            color: rgba(243, 246, 245, 0.92);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(-8px);
+            transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, padding-left 0.2s ease;
+        }
+
+        .nav-item.is-open > .nav-dropdown a {
+            animation: nav-item-in 0.28s ease forwards;
+        }
+
+        .nav-item.is-open > .nav-dropdown a:nth-of-type(1) { animation-delay: 0.03s; }
+        .nav-item.is-open > .nav-dropdown a:nth-of-type(2) { animation-delay: 0.08s; }
+        .nav-item.is-open > .nav-dropdown a:nth-of-type(3) { animation-delay: 0.13s; }
+        .nav-item.is-open > .nav-dropdown a:nth-of-type(4) { animation-delay: 0.18s; }
+
+        .nav-dropdown a::before {
+            content: '';
+            position: absolute;
+            left: 0.45rem;
+            top: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--jade-bright);
+            box-shadow: 0 0 8px rgba(61, 184, 166, 0.8);
+            transform: translateY(-50%);
+            transition: width 0.2s ease;
+        }
+
+        .nav-dropdown a:hover {
+            background: rgba(61, 184, 166, 0.16);
+            color: #fff;
+            padding-left: 1.25rem;
+            box-shadow: inset 2px 0 0 var(--jade-bright);
+        }
+
+        .nav-dropdown a:hover::before {
+            width: 0.45rem;
+        }
+
+        #navbar.nav-scrolled .nav-dropdown {
+            border-color: rgba(47, 158, 143, 0.35);
+            background:
+                linear-gradient(180deg, rgba(47, 158, 143, 0.1), transparent 40%),
+                rgba(251, 252, 252, 0.78);
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.35) inset,
+                0 16px 40px rgba(7, 23, 27, 0.12),
+                0 0 20px rgba(47, 158, 143, 0.1);
+        }
+
+        #navbar.nav-scrolled .nav-dropdown a {
+            color: var(--ink-2);
+        }
+
+        #navbar.nav-scrolled .nav-dropdown a:hover {
+            background: rgba(47, 158, 143, 0.12);
+            color: var(--jade-deep);
+        }
+
+        .mobile-group {
+            padding-top: 0.35rem;
+            padding-bottom: 0.35rem;
+        }
+
+        .mobile-group + .mobile-group {
+            border-top: 1px solid var(--line);
+            margin-top: 0.25rem;
+            padding-top: 0.65rem;
+        }
+
+        .mobile-group-title {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            padding: 0.35rem 0;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(ellipse 70% 55% at 78% 42%, rgba(47, 158, 143, 0.22) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 40% at 12% 80%, rgba(61, 184, 166, 0.12) 0%, transparent 50%),
+                linear-gradient(155deg, #07171b 0%, #0d2a31 48%, #12343c 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 5.5rem;
+            padding-bottom: 4rem;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, black 20%, transparent 75%);
+            pointer-events: none;
+        }
+
+        .hero-orb {
+            position: absolute;
+            width: min(52vw, 520px);
+            height: min(52vw, 520px);
+            right: -4%;
+            top: 18%;
+            border-radius: 50%;
+            border: 1px solid rgba(61, 184, 166, 0.28);
+            box-shadow:
+                inset 0 0 80px rgba(47, 158, 143, 0.12),
+                0 0 120px rgba(47, 158, 143, 0.08);
+            animation: pulse-ring 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .hero-orb::before {
+            content: '';
+            position: absolute;
+            inset: 18%;
+            border-radius: 50%;
+            border: 1px dashed rgba(61, 184, 166, 0.35);
+            animation: spin-slow 36s linear infinite;
+        }
+
+        .hero-orb::after {
+            content: '';
+            position: absolute;
+            inset: 36%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(61, 184, 166, 0.35), transparent 70%);
+            animation: float-y 7s ease-in-out infinite;
+        }
+
+        @keyframes pulse-ring {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.04); opacity: 1; }
+        }
+
+        @keyframes spin-slow {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes float-y {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes rise-in {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .rise {
+            opacity: 0;
+            animation: rise-in 0.8s ease forwards;
+        }
+
+        .rise-d1 { animation-delay: 0.08s; }
+        .rise-d2 { animation-delay: 0.2s; }
+        .rise-d3 { animation-delay: 0.34s; }
+        .rise-d4 { animation-delay: 0.48s; }
+
+        .section-padding {
+            padding: 5.5rem 0;
+        }
+
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--jade-deep);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-kicker::before {
+            content: '';
+            width: 1.5rem;
+            height: 2px;
+            background: var(--jade);
+        }
+
+        .card-lift {
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+            border: 1px solid var(--line);
+            background: var(--paper);
+        }
+
+        .card-lift:hover {
+            transform: translateY(-6px);
+            border-color: rgba(47, 158, 143, 0.45);
+            box-shadow: 0 18px 40px rgba(7, 23, 27, 0.08);
+        }
+
+        .btn-jade {
+            background: var(--jade);
+            color: #fff;
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 10px 28px rgba(47, 158, 143, 0.28);
+        }
+
+        .btn-jade:hover {
+            background: var(--jade-bright);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #fff;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .entry-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            height: 100%;
+        }
+
+        .entry-path {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.04em;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(300px, 560px);
+            gap: 3.25rem;
+            align-items: center;
+        }
+
+        .hero h1 {
+            text-wrap: balance;
+        }
+
+        .hero-shot {
+            margin: 0;
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.38);
+            background: #eef3f2;
+        }
+
+        .hero-shot img {
+            display: block;
+            width: 100%;
+            height: min(52vh, 440px);
+            object-fit: cover;
+            object-position: 58% 34%;
+        }
+
+        .hero-shot figcaption {
+            padding: 0.55rem 0.9rem;
+            background: #0d2a31;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 13px;
+            letter-spacing: 0.04em;
+        }
+
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-pill {
+            padding: 0.28rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(61, 184, 166, 0.35);
+            background: rgba(61, 184, 166, 0.1);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        .shot-media {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #e7eeec;
+            overflow: hidden;
+        }
+
+        .shot-media img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .shot-media.shot-chat img {
+            object-position: left center;
+        }
+
+        .shot-media.shot-phone img {
+            object-position: top center;
+            object-fit: cover;
+        }
+
+        .gh-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .gh-link i {
+            font-size: 1.05em;
+        }
+
+        .shot-tag {
+            position: absolute;
+            left: 12px;
+            bottom: 12px;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(7, 23, 27, 0.78);
+            color: #fff;
+            font-size: 12px;
+            letter-spacing: 0.06em;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .section-padding { padding: 4rem 0; }
+            .hero { min-height: auto; padding-top: 6.5rem; padding-bottom: 4.5rem; }
+            .hero-orb { opacity: 0.45; right: -28%; top: 8%; }
+            .hero-layout { grid-template-columns: 1fr; gap: 2rem; }
+            .hero-shot img { height: 220px; object-position: center 30%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .rise, .hero-orb, .hero-orb::before, .hero-orb::after,
+            .nav-dropdown::after { animation: none; opacity: 1; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .nav-dropdown a {
+                opacity: 1;
+                transform: none;
+                animation: none !important;
+            }
+            .nav-link::after,
+            .nav-trigger::after { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="nav-fixed">
+        <div class="container mx-auto max-w-6xl px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#home" class="flex items-center gap-3 no-underline">
+                    <div class="w-10 h-10 rounded-lg flex items-center justify-center"
+                         style="background: linear-gradient(145deg, var(--jade), var(--jade-deep));">
+                        <span class="font-display text-white text-lg font-bold leading-none">臻</span>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="nav-brand font-display text-lg font-bold tracking-wide">智臻善算</div>
+                        <div class="nav-brand text-[11px] opacity-70 tracking-wider hidden sm:block">成都智臻善算科技有限公司</div>
+                    </div>
+                </a>
+
+                <div class="nav-desktop hidden xl:flex items-center">
+                    <a href="#home" class="nav-link text-[14px] font-medium">首页</a>
+
+                    <div class="nav-item">
+                        <button type="button" class="nav-trigger text-[14px] font-medium" aria-haspopup="true" aria-expanded="false">
+                            智能体 <i class="fas fa-chevron-down nav-caret" aria-hidden="true"></i>
+                        </button>
+                        <div class="nav-dropdown" role="menu">
+                            <span class="nav-dropdown-frame" aria-hidden="true"></span>
+                            <a href="/or/" role="menuitem">需求分析</a>
+                            <a href="/fawai/" target="_blank" rel="noopener noreferrer" role="menuitem">fawai分身</a>
+                            <a href="/vf/" role="menuitem">VoiceFix</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item">
+                        <button type="button" class="nav-trigger text-[14px] font-medium" aria-haspopup="true" aria-expanded="false">
+                            研发工具 <i class="fas fa-chevron-down nav-caret" aria-hidden="true"></i>
+                        </button>
+                        <div class="nav-dropdown" role="menu">
+                            <span class="nav-dropdown-frame" aria-hidden="true"></span>
+                            <a href="/ls/" role="menuitem">标注</a>
+                            <a href="/cv/" role="menuitem">视觉货架</a>
+                            <a href="/cert/" role="menuitem">证书运维</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item">
+                        <button type="button" class="nav-trigger text-[14px] font-medium" aria-haspopup="true" aria-expanded="false">
+                            关于我们 <i class="fas fa-chevron-down nav-caret" aria-hidden="true"></i>
+                        </button>
+                        <div class="nav-dropdown" role="menu">
+                            <span class="nav-dropdown-frame" aria-hidden="true"></span>
+                            <a href="#cases" role="menuitem">案例</a>
+                            <a href="#tech" role="menuitem">技术优势</a>
+                            <a href="#contact" role="menuitem">联系</a>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="mobileMenuBtn" class="xl:hidden focus:outline-none p-1" type="button" aria-label="打开菜单">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-[var(--line)]">
+            <div class="container mx-auto max-w-6xl px-6 py-3">
+                <a href="#home" class="block text-[var(--text)] hover:text-[var(--jade-deep)] font-medium py-2.5 text-[15px]">首页</a>
+
+                <div class="mobile-group">
+                    <div class="mobile-group-title">智能体</div>
+                    <a href="/or/" class="block text-[var(--text)] hover:text-[var(--jade-deep)] font-medium py-2 text-[15px]">需求分析</a>
+                    <a href="/fawai/" target="_blank" rel="noopener noreferrer" class="block text-[var(--text)] hover:text-[var(--jade-deep)] font-medium py-2 text-[15px]">fawai分身</a>
+                    <a href="/vf/" class="block text-[var(--text)] hover:text-[var(--jade-deep)] font-medium py-2 text-[15px]">VoiceFix</a>
+                </div>
+
+                <div class="mobile-group">
+                    <div class="mobile-group-title">研发工具</div>
+                    <a href="/ls/" class="block text-[var(--text)] hover:text-[var(--jade-deep)] font-medium py-2 text-[15px]">标注</a>
+                    <a href="/cv/" class="block text-[var(--text)] hover:text-[var(--jade-deep)] font-medium py-2 text-[15px]">视觉货架</a>
+                    <a href="/cert/" class="block text-[var(--text)] hover:text-[var(--jade-deep)] font-medium py-2 text-[15px]">证书运维</a>
+                </div>
+
+                <div class="mobile-group">
+                    <div class="mobile-group-title">关于我们</div>
+                    <a href="#cases" class="block text-[var(--text)] hover:text-[var(--jade-deep)] font-medium py-2 text-[15px]">案例</a>
+                    <a href="#tech" class="block text-[var(--text)] hover:text-[var(--jade-deep)] font-medium py-2 text-[15px]">技术优势</a>
+                    <a href="#contact" class="block text-[var(--text)] hover:text-[var(--jade-deep)] font-medium py-2 text-[15px]">联系</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero text-white">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-orb" aria-hidden="true"></div>
+
+        <div class="container mx-auto max-w-6xl px-6 relative z-10">
+            <div class="hero-layout">
+                <div>
+                    <p class="rise rise-d1 font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide text-white mb-5">
+                        智臻善算
+                    </p>
+                    <h1 class="rise rise-d2 text-2xl sm:text-3xl md:text-4xl font-semibold leading-snug mb-4 text-white/95">
+                        把看得见的模型，做成用得上的系统
+                    </h1>
+                    <div class="rise rise-d2 hero-pills">
+                        <span class="hero-pill">本机 AI 分身</span>
+                        <span class="hero-pill">标注定制</span>
+                        <span class="hero-pill">视觉货架</span>
+                        <span class="hero-pill">需求智能分析</span>
+                        <span class="hero-pill">云端配音</span>
+                        <span class="hero-pill">证书运维</span>
+                    </div>
+                    <p class="rise rise-d3 text-base md:text-lg text-white/70 leading-relaxed mb-9 max-w-xl">
+                        成都智臻善算科技有限公司专注人工智能应用软件开发。
+                        开源本机操作分身 fawai-avatar；标注系统可定制二开；视觉货架、需求智能分析、VoiceFix 与证书运维为平台服务，可直接打开体验。
+                    </p>
+                    <div class="rise rise-d4 flex flex-wrap gap-3">
+                        <a href="/fawai/" target="_blank" rel="noopener noreferrer"
+                           class="btn-jade inline-flex items-center px-7 py-3.5 rounded-lg font-semibold text-[15px]">
+                            了解 fawai-avatar <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                        <a href="https://github.com/yinshunyao/fawai-avatar" target="_blank" rel="noopener noreferrer"
+                           class="btn-ghost gh-link inline-flex items-center px-7 py-3.5 rounded-lg font-semibold text-[15px]">
+                            <i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span>
+                        </a>
+                        <a href="#entry" class="inline-flex items-center px-3 py-3.5 font-semibold text-[15px] text-white/75 hover:text-white">
+                            在线入口
+                        </a>
+                    </div>
+                </div>
+                <figure class="hero-shot rise rise-d3">
+                    <img src="site-media/ls-grid.jpg" width="1440" height="773" alt="标注系统里按网格查看虫体样本，逐张标种类">
+                    <figcaption>客户定制标注系统 · 可做类似二开</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="entry" class="section-padding bg-[var(--paper)]">
+        <div class="container mx-auto max-w-6xl px-6">
+            <div class="max-w-2xl mb-12 reveal">
+                <div class="section-kicker">Open now</div>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-[var(--ink)] mb-4">在线入口</h2>
+                <p class="text-lg text-[var(--muted)] leading-relaxed">
+                    平台服务与开源分身均可打开。标注为客户定制演示；视觉货架、需求分析、VoiceFix 与证书运维为平台服务；fawai-avatar 为独立宣传页。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="/fawai/" target="_blank" rel="noopener noreferrer" class="entry-link card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media shot-phone">
+                        <img src="site-media/fawai-steps.jpg" width="1440" height="1357" alt="fawai-avatar：本机规划与执行步骤流" loading="lazy">
+                        <span class="shot-tag entry-path">/fawai/</span>
+                    </div>
+                    <div class="p-6 md:p-7">
+                        <h3 class="text-xl md:text-2xl font-semibold mb-2">fawai-avatar</h3>
+                        <p class="text-[var(--muted)] leading-relaxed mb-4 text-[15px]">
+                            开源本机操作分身。观察、规划、执行，改文件与跑命令；数据默认留本地。新窗口打开宣传页。
+                        </p>
+                        <span class="inline-flex items-center font-semibold text-[var(--jade-deep)]">
+                            打开宣传页 <i class="fas fa-arrow-up-right-from-square ml-2 text-sm"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="/ls/" class="entry-link card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media">
+                        <img src="site-media/ls-templates.jpg" width="1440" height="718" alt="标注模板：语义分割、目标检测、图纸 OCR 与关键点" loading="lazy">
+                        <span class="shot-tag entry-path">/ls/</span>
+                    </div>
+                    <div class="p-6 md:p-7">
+                        <h3 class="text-xl md:text-2xl font-semibold mb-2">标注系统演示</h3>
+                        <p class="text-[var(--muted)] leading-relaxed mb-4 text-[15px]">
+                            客户定制成果。分割、边界框、图纸 OCR、关键点同一套模板，可按类似方式二开。
+                        </p>
+                        <span class="inline-flex items-center font-semibold text-[var(--jade-deep)]">
+                            进入演示 <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="/cv/" class="entry-link card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media">
+                        <img src="site-media/cv-catalog.jpg" width="1280" height="720" alt="视觉货架：按类型与标签筛选数据集、模型与推理 API" loading="lazy">
+                        <span class="shot-tag entry-path">/cv/</span>
+                    </div>
+                    <div class="p-6 md:p-7">
+                        <h3 class="text-xl md:text-2xl font-semibold mb-2">视觉货架</h3>
+                        <p class="text-[var(--muted)] leading-relaxed mb-4 text-[15px]">
+                            平台对外服务。自营视觉数据集、模型权重与推理 API，按国标分类与任务标签筛选，购买后取网盘下载链或按次调用。
+                        </p>
+                        <span class="inline-flex items-center font-semibold text-[var(--jade-deep)]">
+                            进入货架 <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="/or/" class="entry-link card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media shot-chat">
+                        <img src="site-media/or-chat.jpg" width="1360" height="820" alt="需求对话：把产线检测收成类别、节拍和验收口径" loading="lazy">
+                        <span class="shot-tag entry-path">/or/</span>
+                    </div>
+                    <div class="p-6 md:p-7">
+                        <h3 class="text-xl md:text-2xl font-semibold mb-2">需求智能分析</h3>
+                        <p class="text-[var(--muted)] leading-relaxed mb-4 text-[15px]">
+                            平台对外服务。说明场景与目标后，对话会把范围、节拍与验收口径收成可跟进的话题。
+                        </p>
+                        <span class="inline-flex items-center font-semibold text-[var(--jade-deep)]">
+                            开始分析 <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="/vf/" class="entry-link card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media">
+                        <img src="site-media/vf-tasks.jpg" width="1440" height="810" alt="VoiceFix 任务列表示意：云端配音任务进度与余额" loading="lazy">
+                        <span class="shot-tag entry-path">/vf/</span>
+                    </div>
+                    <div class="p-6 md:p-7">
+                        <h3 class="text-xl md:text-2xl font-semibold mb-2">VoiceFix 云端配音</h3>
+                        <p class="text-[var(--muted)] leading-relaxed mb-4 text-[15px]">
+                            浏览器上传视频、管理声音资产，云端完成配音优化与成片。按分钟计费，适合宣传片与培训短片。
+                        </p>
+                        <span class="inline-flex items-center font-semibold text-[var(--jade-deep)]">
+                            打开 VoiceFix <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="/cert/" class="entry-link card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media">
+                        <img src="site-media/cert-hosts.jpg" width="1440" height="810" alt="HTTPS 证书控制台示意：域名状态与到期一览" loading="lazy">
+                        <span class="shot-tag entry-path">/cert/</span>
+                    </div>
+                    <div class="p-6 md:p-7">
+                        <h3 class="text-xl md:text-2xl font-semibold mb-2">HTTPS 证书运维</h3>
+                        <p class="text-[var(--muted)] leading-relaxed mb-4 text-[15px]">
+                            统一查看证书端心跳、域名申请与续期状态。适合多机多域名的运维看板，降低漏续期风险。
+                        </p>
+                        <span class="inline-flex items-center font-semibold text-[var(--jade-deep)]">
+                            打开证书控制台 <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="section-padding" style="background: var(--sand);">
+        <div class="container mx-auto max-w-6xl px-6">
+            <div class="max-w-2xl mb-12 reveal">
+                <div class="section-kicker">Capabilities</div>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-[var(--ink)] mb-4">核心技术优势</h2>
+                <p class="text-lg text-[var(--muted)] leading-relaxed">
+                    从大规模产品交付到模型训练调优，用可验证的工程经验支撑定制化 AI 落地。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <article class="card-lift rounded-2xl p-8 reveal">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5 text-white"
+                         style="background: var(--ink-2);">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">千万级产品经验</h3>
+                    <p class="text-[var(--muted)] leading-relaxed">
+                        拥有多个千万级用户规模的产品级交付经验，熟悉大规模系统架构设计、稳定性与性能优化。
+                    </p>
+                </article>
+
+                <article class="card-lift rounded-2xl p-8 reveal">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5 text-white"
+                         style="background: var(--jade-deep);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">模型训练与调优</h3>
+                    <p class="text-[var(--muted)] leading-relaxed">
+                        具备独立研发与模型训练调优实战经验，可针对小目标、堆叠遮挡、近缘种等难场景持续优化。
+                    </p>
+                </article>
+
+                <article class="card-lift rounded-2xl p-8 reveal">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5 text-white"
+                         style="background: var(--ink-2);">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">高效闭环交付</h3>
+                    <p class="text-[var(--muted)] leading-relaxed">
+                        覆盖数据采集、标注质检、训练推理、Web/API 接入与私有化部署，响应快、交付链路完整。
+                    </p>
+                </article>
+
+                <article class="card-lift rounded-2xl p-8 reveal">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5 text-white"
+                         style="background: var(--jade-deep);">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">成都工匠精神</h3>
+                    <p class="text-[var(--muted)] leading-relaxed">
+                        团队成员荣获成都工匠荣誉，坚持以诚信与匠心对待每一个项目，精益求精、可长期运维。
+                    </p>
+                </article>
+            </div>
+
+            <div class="mt-8 rounded-2xl p-8 md:p-10 reveal"
+                 style="background: linear-gradient(135deg, #0d2a31, #12343c);">
+                <div class="flex flex-col md:flex-row md:items-center gap-6 text-white">
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
+                         style="background: rgba(61,184,166,0.2); color: var(--jade-bright);">
+                        <i class="fas fa-chart-bar text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">百万级到千万级的产品实践沉淀</h3>
+                        <p class="text-white/70 leading-relaxed">
+                            除千万级产品外，亦积累了大量百万级用户规模的交付经验，能更快对齐业务口径，给出可落地的技术方案并稳定上线。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cases" class="section-padding bg-[var(--paper)]">
+        <div class="container mx-auto max-w-6xl px-6">
+            <div class="max-w-2xl mb-12 reveal">
+                <div class="section-kicker">Solutions</div>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-[var(--ink)] mb-4">能力与案例方向</h2>
+                <p class="text-lg text-[var(--muted)] leading-relaxed">
+                    本机 AI 分身、虫情识别、标注质检、云端配音与证书运维，覆盖从样本到上线运维的完整链路。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <article class="card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media shot-phone">
+                        <img src="site-media/fawai-steps.jpg" width="1440" height="1357" alt="fawai-avatar：本机观察、规划与执行步骤流" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">本机 AI 分身</h3>
+                        <p class="text-[var(--muted)] leading-relaxed mb-4 text-[15px]">
+                            在电脑上改文件、跑命令、拆计划图把长任务做完；会话与知识库默认本地。
+                        </p>
+                        <a href="/fawai/" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center text-sm font-semibold text-[var(--jade-deep)] hover:underline">
+                            打开 /fawai/ <i class="fas fa-arrow-up-right-from-square ml-1.5 text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media" style="aspect-ratio: 4 / 3;">
+                        <img src="site-media/pest-detect.jpg" width="1280" height="801" alt="虫情识别：标本上的检出框标到具体种类" loading="lazy" style="object-position: center;">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">虫情识别</h3>
+                        <p class="text-[var(--muted)] leading-relaxed mb-4 text-[15px]">
+                            诱虫灯和标本板上，大虫小虫一起框出来，标到种，方便计数和复核。
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-[#e8f3f1] text-[var(--jade-deep)]">目标检测</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-[#e8f3f1] text-[var(--jade-deep)]">智慧农业</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media">
+                        <img src="site-media/cv-listing.jpg" width="1280" height="720" alt="视觉货架商品详情：田间害虫检测样本集与购买入口" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">视觉资产现货</h3>
+                        <p class="text-[var(--muted)] leading-relaxed mb-4 text-[15px]">
+                            数据集、模型与推理 API 上架可购；共享钱包结算，大包经网盘短时分享链交付。
+                        </p>
+                        <a href="/cv/" class="inline-flex items-center text-sm font-semibold text-[var(--jade-deep)] hover:underline">
+                            打开 /cv/ <i class="fas fa-arrow-right ml-1.5 text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media">
+                        <img src="site-media/ls-metrics.jpg" width="1440" height="718" alt="标注任务度量：进度、样本去向和类别占比" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">任务度量</h3>
+                        <p class="text-[var(--muted)] leading-relaxed mb-4 text-[15px]">
+                            标注进度、未标与跳过、类别占比和人员完成量放在同一页，质检不用另开表。
+                        </p>
+                        <a href="/ls/" class="inline-flex items-center text-sm font-semibold text-[var(--jade-deep)] hover:underline">
+                            打开演示 /ls/ <i class="fas fa-arrow-right ml-1.5 text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media">
+                        <img src="site-media/ls-text.jpg" width="1440" height="718" alt="文本标注：边读文档边做准确性、完整性评分" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">文本质量评分</h3>
+                        <p class="text-[var(--muted)] leading-relaxed mb-4 text-[15px]">
+                            文档类任务可以边读边评准确性、完整性、时效性，评分和原文留在同一屏。
+                        </p>
+                        <a href="/ls/" class="inline-flex items-center text-sm font-semibold text-[var(--jade-deep)] hover:underline">
+                            打开演示 /ls/ <i class="fas fa-arrow-right ml-1.5 text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media">
+                        <img src="site-media/vf-tasks.jpg" width="1440" height="810" alt="VoiceFix 云端配音任务进度示意" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">云端视频配音</h3>
+                        <p class="text-[var(--muted)] leading-relaxed mb-4 text-[15px]">
+                            上传成片素材、绑定声音资产，云端排队处理，适合宣传与培训类短视频批量配音。
+                        </p>
+                        <a href="/vf/" class="inline-flex items-center text-sm font-semibold text-[var(--jade-deep)] hover:underline">
+                            打开 /vf/ <i class="fas fa-arrow-right ml-1.5 text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card-lift rounded-2xl overflow-hidden reveal">
+                    <div class="shot-media">
+                        <img src="site-media/cert-hosts.jpg" width="1440" height="810" alt="HTTPS 证书运维域名状态示意" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">证书统一运维</h3>
+                        <p class="text-[var(--muted)] leading-relaxed mb-4 text-[15px]">
+                            多机多域名的申请、心跳与到期状态集中查看，降低漏续期与证书过期事故。
+                        </p>
+                        <a href="/cert/" class="inline-flex items-center text-sm font-semibold text-[var(--jade-deep)] hover:underline">
+                            打开 /cert/ <i class="fas fa-arrow-right ml-1.5 text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding" style="background: var(--sand);">
+        <div class="container mx-auto max-w-6xl px-6">
+            <div class="max-w-2xl mx-auto text-center mb-12 reveal">
+                <div class="section-kicker justify-center">Contact</div>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-[var(--ink)] mb-4">联系我们</h2>
+                <p class="text-lg text-[var(--muted)]">说明场景与样本规模，我们为您给出可落地的定制方案</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="card-lift rounded-2xl p-8 reveal">
+                    <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
+                        <span class="w-9 h-9 rounded-lg flex items-center justify-center text-white text-sm"
+                              style="background: var(--jade);"><i class="fas fa-phone"></i></span>
+                        联系方式
+                    </h3>
+                    <div class="space-y-5">
+                        <div>
+                            <p class="text-sm text-[var(--muted)] mb-1">微信 / 电话</p>
+                            <a href="tel:17302868369" class="text-xl font-semibold text-[var(--ink)] hover:text-[var(--jade-deep)]">17302868369</a>
+                            <p class="text-sm text-[var(--muted)] mt-1">殷先生</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-[var(--muted)] mb-1">统一社会信用代码</p>
+                            <p class="font-medium tracking-wide">91510106MAKFR2T55W</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-lift rounded-2xl p-8 reveal">
+                    <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
+                        <span class="w-9 h-9 rounded-lg flex items-center justify-center text-white text-sm"
+                              style="background: var(--ink-2);"><i class="fas fa-map-marker-alt"></i></span>
+                        公司地址
+                    </h3>
+                    <p class="text-[15px] leading-relaxed text-[var(--text)]">
+                        四川省成都市金牛区<br/>
+                        光荣西路67号<br/>
+                        1栋4楼517号
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-10 max-w-4xl mx-auto rounded-2xl p-8 md:p-10 text-center text-white reveal"
+                 style="background: linear-gradient(135deg, #07171b, #12343c);">
+                <h3 class="font-display text-2xl font-bold mb-3">准备开始您的 AI 项目了吗？</h3>
+                <p class="text-white/65 mb-7">可先试用开源分身或打开在线入口；标注演示也可作为定制二开的参考形态。</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <a href="/fawai/" target="_blank" rel="noopener noreferrer"
+                       class="btn-jade inline-flex items-center px-6 py-3 rounded-lg font-semibold text-[14px]">
+                        fawai-avatar
+                    </a>
+                    <a href="/cv/" class="btn-ghost inline-flex items-center px-6 py-3 rounded-lg font-semibold text-[14px]">视觉货架</a>
+                    <a href="/or/" class="btn-ghost inline-flex items-center px-6 py-3 rounded-lg font-semibold text-[14px]">需求智能分析</a>
+                    <a href="/vf/" class="btn-ghost inline-flex items-center px-6 py-3 rounded-lg font-semibold text-[14px]">VoiceFix</a>
+                    <a href="/cert/" class="btn-ghost inline-flex items-center px-6 py-3 rounded-lg font-semibold text-[14px]">证书运维</a>
+                    <a href="/ls/" class="btn-ghost inline-flex items-center px-6 py-3 rounded-lg font-semibold text-[14px]">标注演示</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="pt-12 pb-6 text-[#9bb0ab]" style="background: var(--ink);">
+        <div class="container mx-auto max-w-6xl px-6">
+            <div class="text-center">
+                <div class="flex items-center justify-center gap-2.5 mb-2">
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center"
+                         style="background: var(--jade-deep);">
+                        <span class="font-display text-white text-sm font-bold">臻</span>
+                    </div>
+                    <span class="font-display text-lg font-semibold text-white">成都智臻善算科技有限公司</span>
+                </div>
+                <p class="text-sm text-[#7a918c]">专业的人工智能应用软件开发与系统定制服务</p>
+                <p class="mt-3">
+                    <a href="https://github.com/yinshunyao/fawai-avatar" target="_blank" rel="noopener noreferrer"
+                       class="gh-link inline-flex items-center justify-center gap-2 text-sm text-[#9bb0ab] hover:text-white"
+                       style="text-decoration: none;">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                        <span>github.com/yinshunyao/fawai-avatar</span>
+                    </a>
+                </p>
+            </div>
+            <div class="mt-8 pt-5 text-center text-sm leading-relaxed space-y-1.5"
+                 style="border-top: 1px solid rgba(155, 176, 171, 0.18); color: #c5d4d0;">
+                <p>版权所有 © 2026 成都智臻善算科技有限公司</p>
+                <p>
+                    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"
+                       style="color: #c5d4d0; text-decoration: none;">蜀ICP备2024076719号-1</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        function closeMobileMenu() {
+            if (mobileMenu.classList.contains('hidden')) return;
+            mobileMenu.classList.add('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+
+        mobileMenuBtn.addEventListener('click', function () {
+            mobileMenu.classList.toggle('hidden');
+            const icon = this.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (!targetElement) return;
+
+                const navHeight = navbar.offsetHeight;
+                window.scrollTo({
+                    top: targetElement.offsetTop - navHeight,
+                    behavior: 'smooth'
+                });
+
+                closeMobileMenu();
+            });
+        });
+
+        document.querySelectorAll('#mobileMenu a:not([href^="#"])').forEach(function (anchor) {
+            anchor.addEventListener('click', closeMobileMenu);
+        });
+
+        (function () {
+            var navItems = Array.prototype.slice.call(document.querySelectorAll('.nav-desktop .nav-item'));
+            var closeTimer = null;
+
+            function setItemOpen(item, open) {
+                var trigger = item.querySelector('.nav-trigger');
+                item.classList.toggle('is-open', open);
+                if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+
+            function closeAll(except) {
+                navItems.forEach(function (item) {
+                    if (item !== except) setItemOpen(item, false);
+                });
+            }
+
+            function openOnly(item) {
+                if (closeTimer) {
+                    clearTimeout(closeTimer);
+                    closeTimer = null;
+                }
+                closeAll(item);
+                setItemOpen(item, true);
+                navItems.forEach(function (other) {
+                    if (other === item) return;
+                    var t = other.querySelector('.nav-trigger');
+                    if (t && document.activeElement === t) t.blur();
+                });
+            }
+
+            function scheduleClose(item) {
+                if (closeTimer) clearTimeout(closeTimer);
+                closeTimer = setTimeout(function () {
+                    setItemOpen(item, false);
+                    closeTimer = null;
+                }, 80);
+            }
+
+            navItems.forEach(function (item) {
+                var trigger = item.querySelector('.nav-trigger');
+                if (!trigger) return;
+
+                item.addEventListener('mouseenter', function () { openOnly(item); });
+                item.addEventListener('mouseleave', function () { scheduleClose(item); });
+
+                trigger.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    if (item.classList.contains('is-open')) {
+                        setItemOpen(item, false);
+                    } else {
+                        openOnly(item);
+                    }
+                });
+
+                item.addEventListener('focusin', function () { openOnly(item); });
+                item.addEventListener('focusout', function (e) {
+                    if (!item.contains(e.relatedTarget)) scheduleClose(item);
+                });
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeAll(null);
+            });
+
+            document.addEventListener('pointerdown', function (e) {
+                if (!e.target.closest || !e.target.closest('.nav-desktop')) closeAll(null);
+            });
+        })();
+
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            revealEls.forEach(function (el) { io.observe(el); });
+        } else {
+            revealEls.forEach(function (el) { el.classList.add('visible'); });
+        }
+
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱宝喜宝软件工作室 - AI应用系统定制专家</title>
+    <script src="https://cdn.tailwindcss.com/3.3.3"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .nav-fixed {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .section-padding {
+            padding: 100px 0;
+        }
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800 bg-gray-50">
+    <!-- 头部导航 -->
+    <nav id="navbar" class="nav-fixed">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- 左侧Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                        <i class="fas fa-brain text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">爱宝喜宝软件工作室</span>
+                </div>
+                
+                <!-- 右侧导航菜单 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-colors">首页</a>
+                    <a href="#tech" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-colors">技术优势</a>
+                    <a href="#cases" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-colors">案例展示</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-colors">联系我们</a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-6 py-4 space-y-4">
+                <a href="#home" class="block text-gray-700 hover:text-purple-600 font-medium py-2">首页</a>
+                <a href="#tech" class="block text-gray-700 hover:text-purple-600 font-medium py-2">技术优势</a>
+                <a href="#cases" class="block text-gray-700 hover:text-purple-600 font-medium py-2">案例展示</a>
+                <a href="#contact" class="block text-gray-700 hover:text-purple-600 font-medium py-2">联系我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页 -->
+    <section id="home" class="section-padding gradient-bg text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-20 w-72 h-72 bg-white rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-20 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <!-- 左侧内容 -->
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                        智能AI应用<br/>
+                        <span class="text-yellow-300">系统定制专家</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 text-gray-100 leading-relaxed">
+                        专注于图像识别、智能客服和标注平台等AI应用系统的定制开发<br/>
+                        用技术赋能业务，用AI驱动未来
+                    </p>
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <div class="px-6 py-3 bg-white bg-opacity-20 backdrop-blur-sm rounded-full font-medium">
+                            <i class="fas fa-eye mr-2"></i>图像识别
+                        </div>
+                        <div class="px-6 py-3 bg-white bg-opacity-20 backdrop-blur-sm rounded-full font-medium">
+                            <i class="fas fa-comments mr-2"></i>智能客服
+                        </div>
+                        <div class="px-6 py-3 bg-white bg-opacity-20 backdrop-blur-sm rounded-full font-medium">
+                            <i class="fas fa-tags mr-2"></i>标注平台
+                        </div>
+                    </div>
+                    <a href="#contact" class="inline-block px-8 py-4 bg-yellow-400 text-gray-900 rounded-lg font-bold text-lg hover:bg-yellow-300 transition-colors shadow-lg">
+                        立即咨询 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 右侧图片/图标 -->
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-full max-w-md animate-float">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-6 shadow-xl">
+                                    <i class="fas fa-robot text-6xl text-yellow-300 mb-4"></i>
+                                    <h3 class="text-lg font-bold">AI智能</h3>
+                                </div>
+                                <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-6 shadow-xl">
+                                    <i class="fas fa-chart-line text-6xl text-yellow-300 mb-4"></i>
+                                    <h3 class="text-lg font-bold">高效交付</h3>
+                                </div>
+                                <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-6 shadow-xl">
+                                    <i class="fas fa-shield-alt text-6xl text-yellow-300 mb-4"></i>
+                                    <h3 class="text-lg font-bold">稳定可靠</h3>
+                                </div>
+                                <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-6 shadow-xl">
+                                    <i class="fas fa-cogs text-6xl text-yellow-300 mb-4"></i>
+                                    <h3 class="text-lg font-bold">定制开发</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术优势 -->
+    <section id="tech" class="section-padding bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">核心技术优势</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    多年实战经验积累，专业AI技术团队，为您提供高品质的定制化解决方案
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 千万级经验 -->
+                <div class="card-hover bg-gradient-to-br from-purple-50 to-indigo-50 rounded-2xl p-8 border border-purple-100">
+                    <div class="icon-circle gradient-bg text-white text-3xl mb-6">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">千万级产品经验</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        拥有多个千万级用户规模的产品级交付经验，深刻理解大规模系统的架构设计与性能优化
+                    </p>
+                    <div class="mt-6 flex items-center text-purple-600">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        <span class="text-sm font-medium">已验证的可靠性</span>
+                    </div>
+                </div>
+                
+                <!-- 模型训练调优 -->
+                <div class="card-hover bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-8 border border-blue-100">
+                    <div class="icon-circle gradient-bg text-white text-3xl mb-6">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">模型训练调优</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        丰富的独立研发和模型训练调优实战经验，能够针对不同场景优化AI模型性能
+                    </p>
+                    <div class="mt-6 flex items-center text-blue-600">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        <span class="text-sm font-medium">专业的算法能力</span>
+                    </div>
+                </div>
+                
+                <!-- 高效交付 -->
+                <div class="card-hover bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 border border-green-100">
+                    <div class="icon-circle gradient-bg text-white text-3xl mb-6">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">高效交付</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        个人开发者和深度AI使用者，结合丰富的项目管理经验，交付效率高，响应速度快
+                    </p>
+                    <div class="mt-6 flex items-center text-green-600">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        <span class="text-sm font-medium">敏捷的开发流程</span>
+                    </div>
+                </div>
+                
+                <!-- 成都工匠 -->
+                <div class="card-hover bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-8 border border-orange-100">
+                    <div class="icon-circle gradient-bg text-white text-3xl mb-6">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">成都工匠获得者</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        荣获成都工匠荣誉，秉承诚信为本的工匠精神，确保每一个项目都精益求精
+                    </p>
+                    <div class="mt-6 flex items-center text-orange-600">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        <span class="text-sm font-medium">匠心品质保证</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 百万级经验补充 -->
+            <div class="mt-12 bg-gray-50 rounded-2xl p-8">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/3 mb-6 md:mb-0 text-center md:text-left">
+                        <div class="inline-block gradient-bg rounded-full p-4">
+                            <i class="fas fa-chart-bar text-white text-4xl"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">丰富的百万级产品经验</h3>
+                        <p class="text-gray-600 leading-relaxed text-lg">
+                            除了千万级产品，我们还拥有大量百万级用户规模的产品级交付经验。这些实战经验让我们能够快速理解业务需求，提供最适合的技术方案，确保项目快速落地并稳定运行。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 案例展示 -->
+    <section id="cases" class="section-padding bg-gradient-to-br from-gray-50 to-purple-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">成功案例展示</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    我们为各行业客户提供专业的AI应用系统定制服务
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 案例1：图像识别 -->
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="gradient-bg p-8 text-white">
+                        <i class="fas fa-eye text-5xl mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">图像识别系统</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            为企业定制开发的高精度图像识别系统，支持多种场景下的物体检测、分类和定位，准确率高达98%以上。
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">深度学习</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">计算机视觉</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 案例2：智能客服 -->
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="gradient-bg p-8 text-white">
+                        <i class="fas fa-comments text-5xl mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">智能客服平台</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            基于NLP技术的智能客服系统，支持多渠道接入，智能问答，情感分析等功能，大幅提升客户服务效率。
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">自然语言处理</span>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm">智能对话</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 案例3：标注平台 -->
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="gradient-bg p-8 text-white">
+                        <i class="fas fa-tags text-5xl mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">数据标注平台</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            专业的数据标注管理平台，支持图像、文本、音频等多种数据类型的标注，提供完善的质检和审核流程。
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm">数据管理</span>
+                            <span class="px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-sm">质量控制</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="section-padding bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">联系我们</h2>
+                    <p class="text-xl text-gray-600">
+                        立即获取专业的AI应用系统定制解决方案
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- 联系方式 -->
+                    <div class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-2xl p-8 border border-purple-100">
+                        <div class="text-center mb-8">
+                            <div class="icon-circle gradient-bg text-white text-3xl mb-4 inline-flex">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-gray-800">联系方式</h3>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-phone-alt text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-sm mb-1">微信电话</p>
+                                    <p class="text-gray-800 font-semibold text-lg">17302868369</p>
+                                    <p class="text-gray-600 text-sm mt-1">殷先生</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fab fa-weixin text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-sm mb-1">微信咨询</p>
+                                    <p class="text-gray-800 font-semibold text-lg">17302868369</p>
+                                    <p class="text-gray-600 text-sm mt-1">添加微信，随时沟通</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 地址信息 -->
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-8 border border-blue-100">
+                        <div class="text-center mb-8">
+                            <div class="icon-circle gradient-bg text-white text-3xl mb-4 inline-flex">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-gray-800">工作室地址</h3>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-building text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-800 font-semibold text-lg leading-relaxed">
+                                    四川省成都市锦江区<br/>
+                                    东湖街道锦华路一段8号<br/>
+                                    1栋11单元26层2649号
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 行动号召 -->
+                <div class="mt-12 text-center">
+                    <div class="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-2xl p-8 text-white">
+                        <h3 class="text-2xl font-bold mb-4">准备开始您的AI项目了吗？</h3>
+                        <p class="text-lg mb-6 text-purple-100">
+                            联系我们，获得专业的咨询和定制方案
+                        </p>
+                        <a href="tel:17302868369" class="inline-block px-8 py-4 bg-white text-purple-600 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors shadow-lg">
+                            <i class="fas fa-phone mr-2"></i>立即致电
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-gray-300 py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center">
+                            <i class="fas fa-brain text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">爱宝喜宝软件工作室</span>
+                    </div>
+                    <p class="text-gray-400">专业的AI应用系统定制服务提供商</p>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400 mb-2">© 2024 爱宝喜宝软件工作室</p>
+                    <p class="text-sm">
+                        <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-gray-300">蜀ICP备2024076719号-1</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = this.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const navHeight = document.getElementById('navbar').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - navHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动端菜单
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+
+        // 初始化导航栏样式
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
