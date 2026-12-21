@@ -4,10 +4,10 @@
 
 | 目录 | 主体 | 来源 |
 |:---|:---|:---|
-| `company/` | **成都智臻善算科技有限公司** | 原 `study/爱宝喜宝/v5`（现网） |
-| `studio/` | **爱宝喜宝软件工作室** | 原 `study/爱宝喜宝/v2` |
+| `company/` | **成都智臻善算科技有限公司** | 由 `study/爱宝喜宝` 公司主页稿迁入（现网） |
+| `studio/` | **爱宝喜宝软件工作室** | 由 `study/爱宝喜宝` 工作室主页稿迁入 |
 
-线上站点：`http://hipp.site/`。现网部署目录为 `company/`（含 `index.html`、`fawai/`、`site-media/`）。
+线上站点：`http://hipp.site/`。现网部署目录为 `company/`（含 `index.html`、`samples/`、`site-media/`）。
 
 设计与口径说明见 `doc/主页说明.md`。
 

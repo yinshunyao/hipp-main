@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>fawai-avatar · 本机操作型 AI 分身 - 成都智臻善算</title>
-    <meta name="description" content="fawai-avatar：本机操作型 AI 分身。观察、规划、执行，改文件、跑命令；数据默认留在本机。开源仓库与安装包见 GitHub。">
+    <title>hipp-samples · 样本管理 - 成都智臻善算</title>
+    <meta name="description" content="hipp-samples：开源样本管理。分类池选入 Gallery、软改类与姿态拆分、软删除；整图 VOC 框标注。不改训练目录树。开源仓库见 GitHub。">
     <script src="https://cdn.tailwindcss.com/3.3.3"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,7 +177,7 @@
             width: 100%;
             height: min(52vh, 440px);
             object-fit: cover;
-            object-position: top center;
+            object-position: top left;
         }
 
         .hero-shot figcaption {
@@ -190,8 +190,7 @@
 
         .shot-media {
             position: relative;
-            aspect-ratio: 3 / 4;
-            max-height: 420px;
+            aspect-ratio: 16 / 10;
             background: #e7eeec;
             overflow: hidden;
         }
@@ -201,7 +200,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: top center;
+            object-position: top left;
         }
 
         .reveal {
@@ -228,7 +227,7 @@
         @media (max-width: 768px) {
             .section-padding { padding: 3.5rem 0; }
             .hero { min-height: auto; padding-top: 5.5rem; }
-            .hero-shot img { height: 240px; }
+            .hero-shot img { height: 220px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -247,13 +246,13 @@
                     <span class="font-display text-white text-base font-bold leading-none">臻</span>
                 </div>
                 <div class="leading-tight">
-                    <div class="font-display text-[15px] font-bold tracking-wide">fawai-avatar</div>
-                    <div class="text-[11px] text-white/55 tracking-wider">智臻善算 · 开源分身</div>
+                    <div class="font-display text-[15px] font-bold tracking-wide">hipp-samples</div>
+                    <div class="text-[11px] text-white/55 tracking-wider">智臻善算 · 开源样本管理</div>
                 </div>
             </a>
             <div class="flex items-center gap-2 sm:gap-3">
-                <span class="path-tag hidden sm:inline">/fawai/</span>
-                <a href="https://github.com/yinshunyao/fawai-avatar" target="_blank" rel="noopener noreferrer"
+                <span class="path-tag hidden sm:inline">/samples/</span>
+                <a href="https://github.com/yinshunyao/hipp-samples" target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-white border border-white/15 hover:border-white/35">
                     <i class="fab fa-github" aria-hidden="true"></i><span class="hidden sm:inline">GitHub</span>
                 </a>
@@ -270,36 +269,37 @@
         <div class="container mx-auto max-w-6xl px-6 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
                 <div>
-                    <p class="rise rise-d1 text-sm font-semibold tracking-[0.18em] text-[var(--jade-bright)] mb-3">OPEN SOURCE · LOCAL AGENT</p>
+                    <p class="rise rise-d1 text-sm font-semibold tracking-[0.18em] text-[var(--jade-bright)] mb-3">OPEN SOURCE · SAMPLE CURATION</p>
                     <h1 class="rise rise-d2 font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide mb-4">
-                        fawai-avatar
+                        hipp-samples
                     </h1>
                     <p class="rise rise-d2 text-xl sm:text-2xl font-semibold text-white/90 mb-4 leading-snug">
-                        本机操作型 AI 分身
+                        分类整理与整图框标注
                     </p>
                     <div class="rise rise-d2 flex flex-wrap gap-2 mb-5">
-                        <span class="hero-pill">本机干活</span>
-                        <span class="hero-pill">数据留本地</span>
-                        <span class="hero-pill">计划 · 反省 · 复盘</span>
+                        <span class="hero-pill">原地整理</span>
+                        <span class="hero-pill">软改类 · 软删除</span>
+                        <span class="hero-pill">VOC 框标注</span>
+                        <span class="hero-pill">SQLite 续作</span>
                     </div>
                     <p class="rise rise-d3 text-base md:text-lg text-white/70 leading-relaxed mb-8 max-w-xl">
-                        不只是聊天。它在你的电脑上观察、规划、执行，把任务做完——读写工作区、跑命令、必要时点界面。对话与知识库默认落在本机。
+                        浏览分类池、把样本选入 Gallery、软改类或拆背面 / 腹面 / 侧面，并把坏样本从训练视图拿掉。检出图可画整图框，先写入 SQLite，点按钮才写回 VOC。训练目录树保持原样。
                     </p>
                     <div class="rise rise-d4 flex flex-wrap gap-3">
-                        <a href="https://github.com/yinshunyao/fawai-avatar" target="_blank" rel="noopener noreferrer"
+                        <a href="https://github.com/yinshunyao/hipp-samples" target="_blank" rel="noopener noreferrer"
                            class="btn-jade inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-[15px]">
                             <i class="fab fa-github" aria-hidden="true"></i>打开 GitHub
                         </a>
-                        <a href="https://github.com/yinshunyao/fawai-avatar/releases" target="_blank" rel="noopener noreferrer"
+                        <a href="https://github.com/yinshunyao/hipp-samples/releases" target="_blank" rel="noopener noreferrer"
                            class="btn-ghost inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-[15px]">
-                            下载安装包 <i class="fas fa-download text-sm"></i>
+                            Releases <i class="fas fa-arrow-up-right-from-square text-sm"></i>
                         </a>
                     </div>
                 </div>
                 <figure class="hero-shot rise rise-d3">
-                    <img src="/site-media/fawai-steps.jpg" width="1440" height="1357"
-                         alt="fawai-avatar 会话：规划与执行步骤流直接出现在对话里">
-                    <figcaption>对话里直接看规划与执行，而不是黑盒等结果</figcaption>
+                    <img src="/site-media/samples-gallery.jpg" width="1600" height="1000"
+                         alt="hipp-samples：类侧栏进度与每张卡片的选入、改类、拆分、删除">
+                    <figcaption>类进度、卡片状态和逐张动作都在同一页完成</figcaption>
                 </figure>
             </div>
         </div>
@@ -308,38 +308,54 @@
     <section class="section-padding bg-[var(--paper)]">
         <div class="container mx-auto max-w-6xl px-6">
             <div class="max-w-2xl mb-10 reveal">
-                <div class="section-kicker">Why fawai</div>
-                <h2 class="font-display text-3xl md:text-4xl font-bold text-[var(--ink)] mb-3">三条卖点</h2>
-                <p class="text-lg text-[var(--muted)] leading-relaxed">聊天结束之处，正是 fawai-avatar 开始执行之处。</p>
+                <div class="section-kicker">Why samples</div>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-[var(--ink)] mb-3">五条卖点</h2>
+                <p class="text-lg text-[var(--muted)] leading-relaxed">整理分类池、改检出框，都不必先把训练目录搬一遍。</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <article class="card-lift rounded-2xl p-7 reveal">
                     <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white"
-                         style="background: var(--jade-deep);"><i class="fas fa-laptop-code"></i></div>
-                    <h3 class="text-xl font-semibold mb-2">本机干活</h3>
+                         style="background: var(--jade-deep);"><i class="fas fa-folder-open"></i></div>
+                    <h3 class="text-xl font-semibold mb-2">原地整理</h3>
                     <p class="text-[var(--muted)] text-[15px] leading-relaxed">
-                        读写工作区、跑 shell、检索与改代码；有桌面时可截屏与操控（能力按平台自动裁剪）。
+                        选入或取消 Gallery 都在原目录完成，训练文件夹路径保持不变。
                     </p>
                 </article>
                 <article class="card-lift rounded-2xl p-7 reveal">
                     <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white"
-                         style="background: var(--ink-2);"><i class="fas fa-shield-halved"></i></div>
-                    <h3 class="text-xl font-semibold mb-2">数据留本地</h3>
+                         style="background: var(--ink-2);"><i class="fas fa-tags"></i></div>
+                    <h3 class="text-xl font-semibold mb-2">软改类与姿态</h3>
                     <p class="text-[var(--muted)] text-[15px] leading-relaxed">
-                        对话、任务轨迹、个人知识库默认落在本机；手机同网打开 PWA 即可遥控会话。
+                        改类名，或拆成背面、腹面、侧面，不必移动文件。
                     </p>
                 </article>
                 <article class="card-lift rounded-2xl p-7 reveal">
                     <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white"
-                         style="background: var(--jade-deep);"><i class="fas fa-diagram-project"></i></div>
-                    <h3 class="text-xl font-semibold mb-2">越跑越稳</h3>
+                         style="background: var(--jade-deep);"><i class="fas fa-eye-slash"></i></div>
+                    <h3 class="text-xl font-semibold mb-2">软删除可回看</h3>
                     <p class="text-[var(--muted)] text-[15px] leading-relaxed">
-                        复杂任务可拆计划图；失败会反省换道；结束后可复盘，勾选后再改 Skill / 规则 / 代码。
+                        坏样本从训练视图隐藏，文件仍留在磁盘，便于复核。
+                    </p>
+                </article>
+                <article class="card-lift rounded-2xl p-7 reveal">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white"
+                         style="background: var(--ink-2);"><i class="fas fa-database"></i></div>
+                    <h3 class="text-xl font-semibold mb-2">SQLite 续作</h3>
+                    <p class="text-[var(--muted)] text-[15px] leading-relaxed">
+                        标记与目录索引落在 SQLite；需要时再重扫。整页可选入、取消或拆姿态。
+                    </p>
+                </article>
+                <article class="card-lift rounded-2xl p-7 reveal">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white"
+                         style="background: var(--jade-deep);"><i class="fas fa-vector-square"></i></div>
+                    <h3 class="text-xl font-semibold mb-2">整图框标注</h3>
+                    <p class="text-[var(--muted)] text-[15px] leading-relaxed">
+                        检出图读入 VOC 框后可改、可增删。先存 SQLite，点「写回 VOC」才改磁盘 XML。
                     </p>
                 </article>
             </div>
             <p class="mt-8 text-sm text-[var(--muted)] leading-relaxed max-w-3xl reveal">
-                边界：手机端是会话入口，不是手机本机操控端。后台编码与文件闭环已可用；任意桌面 App 的「点哪都准」仍在加深。
+                边界：这是开源自建工具，源码与运行说明走 GitHub。本站只提供宣传页，不在这里直接整理样本。
             </p>
         </div>
     </section>
@@ -349,34 +365,34 @@
             <div class="max-w-2xl mb-10 reveal">
                 <div class="section-kicker">Product shots</div>
                 <h2 class="font-display text-3xl md:text-4xl font-bold text-[var(--ink)] mb-3">界面一览</h2>
-                <p class="text-lg text-[var(--muted)] leading-relaxed">本机 PWA 实拍：会话、记忆与复盘。</p>
+                <p class="text-lg text-[var(--muted)] leading-relaxed">分类池密排、整页翻页，以及整图框标注实拍。</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <article class="card-lift rounded-2xl overflow-hidden reveal">
                     <div class="shot-media">
-                        <img src="/site-media/fawai-sessions.jpg" width="1440" height="1357" alt="会话列表" loading="lazy">
+                        <img src="/site-media/samples-gallery.jpg" width="1600" height="1000" alt="分类池密排与类进度" loading="lazy">
                     </div>
                     <div class="p-5">
-                        <h3 class="text-lg font-semibold mb-2">会话与跨端</h3>
-                        <p class="text-[var(--muted)] text-[14px] leading-relaxed">本机网关 + 局域网 PWA；任务线程、用量与状态一目了然。</p>
+                        <h3 class="text-lg font-semibold mb-2">类进度与逐张动作</h3>
+                        <p class="text-[var(--muted)] text-[14px] leading-relaxed">这张图证明：侧栏能看到每类总量与已选数，卡片上可直接选入、改类、拆分或删除。</p>
                     </div>
                 </article>
                 <article class="card-lift rounded-2xl overflow-hidden reveal">
                     <div class="shot-media">
-                        <img src="/site-media/fawai-memory.jpg" width="1440" height="1357" alt="记忆缓冲" loading="lazy">
+                        <img src="/site-media/samples-pagination.jpg" width="1600" height="1000" alt="整页 Gallery 动作与编号翻页" loading="lazy">
                     </div>
                     <div class="p-5">
-                        <h3 class="text-lg font-semibold mb-2">个人知识库</h3>
-                        <p class="text-[var(--muted)] text-[14px] leading-relaxed">缓冲待确认 → 入库；记忆与任务默认留在你的机器上。</p>
+                        <h3 class="text-lg font-semibold mb-2">整页动作与翻页</h3>
+                        <p class="text-[var(--muted)] text-[14px] leading-relaxed">这张图证明：当前页可批量选入或拆类，编号页码能在上千张的类池里跳转。</p>
                     </div>
                 </article>
-                <article class="card-lift rounded-2xl overflow-hidden reveal">
+                <article class="card-lift rounded-2xl overflow-hidden reveal md:col-span-2">
                     <div class="shot-media">
-                        <img src="/site-media/fawai-review.jpg" width="1440" height="1357" alt="任务复盘" loading="lazy">
+                        <img src="/site-media/samples-annotate.jpg" width="1600" height="1000" alt="整图 VOC 框标注" loading="lazy">
                     </div>
                     <div class="p-5">
-                        <h3 class="text-lg font-semibold mb-2">任务复盘</h3>
-                        <p class="text-[var(--muted)] text-[14px] leading-relaxed">按机制找根因，勾选后再改 Skill / 规则 / 代码。</p>
+                        <h3 class="text-lg font-semibold mb-2">整图框标注</h3>
+                        <p class="text-[var(--muted)] text-[14px] leading-relaxed">这张图证明：检出图可在画布上改框，右侧按框改类；保存到库与写回 VOC 分开。</p>
                     </div>
                 </article>
             </div>
@@ -389,19 +405,17 @@
                  style="background: linear-gradient(135deg, #07171b, #12343c);">
                 <h2 class="font-display text-2xl md:text-3xl font-bold mb-3">从 GitHub 开始</h2>
                 <p class="text-white/65 mb-6 max-w-2xl leading-relaxed">
-                    仓库含文档、安装包与三端构建说明。相关开源：fawai_lore（个人知识库）、fawai_shovels（脚本铲子）。
+                    仓库含界面、服务脚本、截图与运行说明。登录后在本机或自建环境打开分类池或 VOC 目录即可整理。
                 </p>
                 <div class="flex flex-wrap gap-3">
-                    <a href="https://github.com/yinshunyao/fawai-avatar" target="_blank" rel="noopener noreferrer"
+                    <a href="https://github.com/yinshunyao/hipp-samples" target="_blank" rel="noopener noreferrer"
                        class="btn-jade inline-flex items-center gap-2 px-5 py-3 rounded-lg font-semibold text-[14px]">
-                        <i class="fab fa-github" aria-hidden="true"></i>yinshunyao/fawai-avatar
+                        <i class="fab fa-github" aria-hidden="true"></i>yinshunyao/hipp-samples
                     </a>
-                    <a href="https://github.com/yinshunyao/fawai-avatar/releases" target="_blank" rel="noopener noreferrer"
+                    <a href="https://github.com/yinshunyao/hipp-samples/releases" target="_blank" rel="noopener noreferrer"
                        class="btn-ghost inline-flex items-center px-5 py-3 rounded-lg font-semibold text-[14px]">Releases</a>
-                    <a href="https://github.com/yinshunyao/fawai_lore" target="_blank" rel="noopener noreferrer"
-                       class="btn-ghost inline-flex items-center px-5 py-3 rounded-lg font-semibold text-[14px]">fawai_lore</a>
-                    <a href="https://github.com/yinshunyao/fawai_shovels" target="_blank" rel="noopener noreferrer"
-                       class="btn-ghost inline-flex items-center px-5 py-3 rounded-lg font-semibold text-[14px]">fawai_shovels</a>
+                    <a href="https://github.com/yinshunyao/hipp-samples/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer"
+                       class="btn-ghost inline-flex items-center px-5 py-3 rounded-lg font-semibold text-[14px]">v0.2.0</a>
                 </div>
             </div>
         </div>
@@ -411,7 +425,7 @@
         <div class="container mx-auto max-w-6xl px-6 text-center text-sm space-y-2">
             <p>
                 <a href="/" class="text-[#c5d4d0] hover:text-white no-underline">成都智臻善算科技有限公司</a>
-                · 开源宣传页 <span class="text-[var(--jade-bright)]">/fawai/</span>
+                · 开源宣传页 <span class="text-[var(--jade-bright)]">/samples/</span>
             </p>
             <p>
                 <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"
