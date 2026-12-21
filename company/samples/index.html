@@ -5,438 +5,106 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>hipp-samples · 样本管理 - 成都智臻善算</title>
     <meta name="description" content="hipp-samples：开源样本管理。分类池选入 Gallery、软改类与姿态拆分、软删除；整图 VOC 框标注。不改训练目录树。开源仓库见 GitHub。">
-    <script src="https://cdn.tailwindcss.com/3.3.3"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --ink: #07171b;
-            --ink-2: #0d2a31;
-            --jade: #2f9e8f;
-            --jade-bright: #3db8a6;
-            --jade-deep: #1f6f64;
-            --sand: #f3f6f5;
-            --paper: #fbfcfc;
-            --line: #d7e2df;
-            --muted: #5b6e6a;
-            --text: #142428;
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-            color: var(--text);
-            background: var(--sand);
-            scroll-behavior: smooth;
-        }
-
-        .font-display {
-            font-family: 'Noto Serif SC', 'Songti SC', serif;
-        }
-
-        .hero {
-            min-height: 72vh;
-            display: flex;
-            align-items: center;
-            background:
-                radial-gradient(ellipse 70% 55% at 78% 42%, rgba(47, 158, 143, 0.22) 0%, transparent 55%),
-                radial-gradient(ellipse 50% 40% at 12% 80%, rgba(61, 184, 166, 0.12) 0%, transparent 50%),
-                linear-gradient(155deg, #07171b 0%, #0d2a31 48%, #12343c 100%);
-            position: relative;
-            overflow: hidden;
-            padding-top: 5.5rem;
-            padding-bottom: 4rem;
-        }
-
-        .hero-grid {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-            background-size: 64px 64px;
-            mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, black 20%, transparent 75%);
-            pointer-events: none;
-        }
-
-        .hero-orb {
-            position: absolute;
-            width: min(48vw, 460px);
-            height: min(48vw, 460px);
-            right: -4%;
-            top: 16%;
-            border-radius: 50%;
-            border: 1px solid rgba(61, 184, 166, 0.28);
-            box-shadow:
-                inset 0 0 80px rgba(47, 158, 143, 0.12),
-                0 0 120px rgba(47, 158, 143, 0.08);
-            animation: pulse-ring 8s ease-in-out infinite;
-            pointer-events: none;
-        }
-
-        @keyframes pulse-ring {
-            0%, 100% { transform: scale(1); opacity: 0.9; }
-            50% { transform: scale(1.04); opacity: 1; }
-        }
-
-        @keyframes rise-in {
-            from { opacity: 0; transform: translateY(22px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .rise {
-            opacity: 0;
-            animation: rise-in 0.8s ease forwards;
-        }
-
-        .rise-d1 { animation-delay: 0.08s; }
-        .rise-d2 { animation-delay: 0.2s; }
-        .rise-d3 { animation-delay: 0.34s; }
-        .rise-d4 { animation-delay: 0.48s; }
-
-        .section-padding { padding: 5rem 0; }
-
-        .section-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--jade-deep);
-            font-size: 0.8125rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            margin-bottom: 0.85rem;
-        }
-
-        .section-kicker::before {
-            content: '';
-            width: 1.5rem;
-            height: 2px;
-            background: var(--jade);
-        }
-
-        .card-lift {
-            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-            border: 1px solid var(--line);
-            background: var(--paper);
-        }
-
-        .card-lift:hover {
-            transform: translateY(-6px);
-            border-color: rgba(47, 158, 143, 0.45);
-            box-shadow: 0 18px 40px rgba(7, 23, 27, 0.08);
-        }
-
-        .btn-jade {
-            background: var(--jade);
-            color: #fff;
-            transition: background 0.2s ease, transform 0.2s ease;
-            box-shadow: 0 10px 28px rgba(47, 158, 143, 0.28);
-        }
-
-        .btn-jade:hover {
-            background: var(--jade-bright);
-            transform: translateY(-1px);
-        }
-
-        .btn-ghost {
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: #fff;
-            transition: background 0.2s ease, border-color 0.2s ease;
-        }
-
-        .btn-ghost:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.5);
-        }
-
-        .hero-pill {
-            padding: 0.28rem 0.7rem;
-            border-radius: 999px;
-            border: 1px solid rgba(61, 184, 166, 0.35);
-            background: rgba(61, 184, 166, 0.1);
-            color: rgba(255, 255, 255, 0.88);
-            font-size: 12px;
-            letter-spacing: 0.04em;
-        }
-
-        .hero-shot {
-            margin: 0;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.38);
-            background: #eef3f2;
-        }
-
-        .hero-shot img {
-            display: block;
-            width: 100%;
-            height: min(52vh, 440px);
-            object-fit: cover;
-            object-position: top left;
-        }
-
-        .hero-shot figcaption {
-            padding: 0.55rem 0.9rem;
-            background: #0d2a31;
-            color: rgba(255, 255, 255, 0.88);
-            font-size: 13px;
-            letter-spacing: 0.04em;
-        }
-
-        .shot-media {
-            position: relative;
-            aspect-ratio: 16 / 10;
-            background: #e7eeec;
-            overflow: hidden;
-        }
-
-        .shot-media img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top left;
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .path-tag {
-            font-variant-numeric: tabular-nums;
-            letter-spacing: 0.04em;
-            font-size: 12px;
-            color: var(--jade-deep);
-            background: #e8f3f1;
-            padding: 0.2rem 0.55rem;
-            border-radius: 999px;
-        }
-
-        @media (max-width: 768px) {
-            .section-padding { padding: 3.5rem 0; }
-            .hero { min-height: auto; padding-top: 5.5rem; }
-            .hero-shot img { height: 220px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .rise, .hero-orb { animation: none; opacity: 1; }
-            .reveal { opacity: 1; transform: none; transition: none; }
-        }
-    </style>
+    <link rel="stylesheet" href="../site-media/company.css">
 </head>
-<body>
-    <header class="fixed top-0 inset-x-0 z-50 border-b border-white/10"
-            style="background: rgba(7, 23, 27, 0.82); backdrop-filter: blur(12px);">
-        <div class="container mx-auto max-w-6xl px-6 py-3.5 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-2.5 no-underline text-white">
-                <div class="w-9 h-9 rounded-lg flex items-center justify-center"
-                     style="background: linear-gradient(145deg, var(--jade), var(--jade-deep));">
-                    <span class="font-display text-white text-base font-bold leading-none">臻</span>
-                </div>
-                <div class="leading-tight">
-                    <div class="font-display text-[15px] font-bold tracking-wide">hipp-samples</div>
-                    <div class="text-[11px] text-white/55 tracking-wider">智臻善算 · 开源样本管理</div>
-                </div>
-            </a>
-            <div class="flex items-center gap-2 sm:gap-3">
-                <span class="path-tag hidden sm:inline">/samples/</span>
-                <a href="https://github.com/yinshunyao/hipp-samples" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-white border border-white/15 hover:border-white/35">
-                    <i class="fab fa-github" aria-hidden="true"></i><span class="hidden sm:inline">GitHub</span>
-                </a>
-                <a href="/" class="inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium text-white/80 hover:text-white">
-                    返回主页
-                </a>
-            </div>
+<body class="product">
+    <header id="navbar">
+        <div class="wrap nav-row">
+            <a href="/" class="brand"><span class="seal">臻</span><span>智臻善算</span></a>
+            <a href="/" class="back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回主页</a>
+            <a href="https://github.com/yinshunyao/hipp-samples" target="_blank" rel="noopener noreferrer" class="contact-link"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 5.9 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>GitHub</a>
         </div>
     </header>
-
-    <section class="hero text-white">
-        <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-orb" aria-hidden="true"></div>
-        <div class="container mx-auto max-w-6xl px-6 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-                <div>
-                    <p class="rise rise-d1 text-sm font-semibold tracking-[0.18em] text-[var(--jade-bright)] mb-3">OPEN SOURCE · SAMPLE CURATION</p>
-                    <h1 class="rise rise-d2 font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide mb-4">
-                        hipp-samples
-                    </h1>
-                    <p class="rise rise-d2 text-xl sm:text-2xl font-semibold text-white/90 mb-4 leading-snug">
-                        分类整理与整图框标注
-                    </p>
-                    <div class="rise rise-d2 flex flex-wrap gap-2 mb-5">
-                        <span class="hero-pill">原地整理</span>
-                        <span class="hero-pill">软改类 · 软删除</span>
-                        <span class="hero-pill">VOC 框标注</span>
-                        <span class="hero-pill">SQLite 续作</span>
-                    </div>
-                    <p class="rise rise-d3 text-base md:text-lg text-white/70 leading-relaxed mb-8 max-w-xl">
-                        浏览分类池、把样本选入 Gallery、软改类或拆背面 / 腹面 / 侧面，并把坏样本从训练视图拿掉。检出图可画整图框，先写入 SQLite，点按钮才写回 VOC。训练目录树保持原样。
-                    </p>
-                    <div class="rise rise-d4 flex flex-wrap gap-3">
-                        <a href="https://github.com/yinshunyao/hipp-samples" target="_blank" rel="noopener noreferrer"
-                           class="btn-jade inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-[15px]">
-                            <i class="fab fa-github" aria-hidden="true"></i>打开 GitHub
-                        </a>
-                        <a href="https://github.com/yinshunyao/hipp-samples/releases" target="_blank" rel="noopener noreferrer"
-                           class="btn-ghost inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-[15px]">
-                            Releases <i class="fas fa-arrow-up-right-from-square text-sm"></i>
-                        </a>
+    <main>
+        <section class="hero">
+            <div class="wrap hero-layout">
+                <div class="intro">
+                    <p class="kicker">开源样本管理</p>
+                    <h1>hipp-samples</h1>
+                    <h2>分类整理与整图框标注</h2>
+                    <p class="summary">在自己的环境中筛选样本、调整类别、复核检测框。标记保存在 SQLite 中，训练目录保持原样。</p>
+                    <div class="actions">
+                        <a href="https://github.com/yinshunyao/hipp-samples" target="_blank" rel="noopener noreferrer" class="btn primary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 5.9 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>打开 GitHub</a>
+                        <a href="https://github.com/yinshunyao/hipp-samples/releases" target="_blank" rel="noopener noreferrer" class="btn secondary">下载版本<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                     </div>
                 </div>
-                <figure class="hero-shot rise rise-d3">
-                    <img src="/site-media/samples-gallery.jpg" width="1600" height="1000"
-                         alt="hipp-samples：类侧栏进度与每张卡片的选入、改类、拆分、删除">
-                    <figcaption>类进度、卡片状态和逐张动作都在同一页完成</figcaption>
+                <figure class="demo screen">
+                    <img src="../site-media/samples-gallery.jpg" width="1600" height="1000" alt="分类图管理，左侧查看各类进度，右侧按图选入和改类">
+                    <figcaption>分类图管理 · 样本筛选与标记</figcaption>
                 </figure>
             </div>
-        </div>
-    </section>
-
-    <section class="section-padding bg-[var(--paper)]">
-        <div class="container mx-auto max-w-6xl px-6">
-            <div class="max-w-2xl mb-10 reveal">
-                <div class="section-kicker">Why samples</div>
-                <h2 class="font-display text-3xl md:text-4xl font-bold text-[var(--ink)] mb-3">五条卖点</h2>
-                <p class="text-lg text-[var(--muted)] leading-relaxed">整理分类池、改检出框，都不必先把训练目录搬一遍。</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <article class="card-lift rounded-2xl p-7 reveal">
-                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white"
-                         style="background: var(--jade-deep);"><i class="fas fa-folder-open"></i></div>
-                    <h3 class="text-xl font-semibold mb-2">原地整理</h3>
-                    <p class="text-[var(--muted)] text-[15px] leading-relaxed">
-                        选入或取消 Gallery 都在原目录完成，训练文件夹路径保持不变。
-                    </p>
-                </article>
-                <article class="card-lift rounded-2xl p-7 reveal">
-                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white"
-                         style="background: var(--ink-2);"><i class="fas fa-tags"></i></div>
-                    <h3 class="text-xl font-semibold mb-2">软改类与姿态</h3>
-                    <p class="text-[var(--muted)] text-[15px] leading-relaxed">
-                        改类名，或拆成背面、腹面、侧面，不必移动文件。
-                    </p>
-                </article>
-                <article class="card-lift rounded-2xl p-7 reveal">
-                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white"
-                         style="background: var(--jade-deep);"><i class="fas fa-eye-slash"></i></div>
-                    <h3 class="text-xl font-semibold mb-2">软删除可回看</h3>
-                    <p class="text-[var(--muted)] text-[15px] leading-relaxed">
-                        坏样本从训练视图隐藏，文件仍留在磁盘，便于复核。
-                    </p>
-                </article>
-                <article class="card-lift rounded-2xl p-7 reveal">
-                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white"
-                         style="background: var(--ink-2);"><i class="fas fa-database"></i></div>
-                    <h3 class="text-xl font-semibold mb-2">SQLite 续作</h3>
-                    <p class="text-[var(--muted)] text-[15px] leading-relaxed">
-                        标记与目录索引落在 SQLite；需要时再重扫。整页可选入、取消或拆姿态。
-                    </p>
-                </article>
-                <article class="card-lift rounded-2xl p-7 reveal">
-                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white"
-                         style="background: var(--jade-deep);"><i class="fas fa-vector-square"></i></div>
-                    <h3 class="text-xl font-semibold mb-2">整图框标注</h3>
-                    <p class="text-[var(--muted)] text-[15px] leading-relaxed">
-                        检出图读入 VOC 框后可改、可增删。先存 SQLite，点「写回 VOC」才改磁盘 XML。
-                    </p>
-                </article>
-            </div>
-            <p class="mt-8 text-sm text-[var(--muted)] leading-relaxed max-w-3xl reveal">
-                边界：这是开源自建工具，源码与运行说明走 GitHub。本站只提供宣传页，不在这里直接整理样本。
-            </p>
-        </div>
-    </section>
-
-    <section class="section-padding" style="background: var(--sand);">
-        <div class="container mx-auto max-w-6xl px-6">
-            <div class="max-w-2xl mb-10 reveal">
-                <div class="section-kicker">Product shots</div>
-                <h2 class="font-display text-3xl md:text-4xl font-bold text-[var(--ink)] mb-3">界面一览</h2>
-                <p class="text-lg text-[var(--muted)] leading-relaxed">分类池密排、整页翻页，以及整图框标注实拍。</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <article class="card-lift rounded-2xl overflow-hidden reveal">
-                    <div class="shot-media">
-                        <img src="/site-media/samples-gallery.jpg" width="1600" height="1000" alt="分类池密排与类进度" loading="lazy">
-                    </div>
-                    <div class="p-5">
-                        <h3 class="text-lg font-semibold mb-2">类进度与逐张动作</h3>
-                        <p class="text-[var(--muted)] text-[14px] leading-relaxed">这张图证明：侧栏能看到每类总量与已选数，卡片上可直接选入、改类、拆分或删除。</p>
-                    </div>
-                </article>
-                <article class="card-lift rounded-2xl overflow-hidden reveal">
-                    <div class="shot-media">
-                        <img src="/site-media/samples-pagination.jpg" width="1600" height="1000" alt="整页 Gallery 动作与编号翻页" loading="lazy">
-                    </div>
-                    <div class="p-5">
-                        <h3 class="text-lg font-semibold mb-2">整页动作与翻页</h3>
-                        <p class="text-[var(--muted)] text-[14px] leading-relaxed">这张图证明：当前页可批量选入或拆类，编号页码能在上千张的类池里跳转。</p>
-                    </div>
-                </article>
-                <article class="card-lift rounded-2xl overflow-hidden reveal md:col-span-2">
-                    <div class="shot-media">
-                        <img src="/site-media/samples-annotate.jpg" width="1600" height="1000" alt="整图 VOC 框标注" loading="lazy">
-                    </div>
-                    <div class="p-5">
-                        <h3 class="text-lg font-semibold mb-2">整图框标注</h3>
-                        <p class="text-[var(--muted)] text-[14px] leading-relaxed">这张图证明：检出图可在画布上改框，右侧按框改类；保存到库与写回 VOC 分开。</p>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="section-padding bg-[var(--paper)]">
-        <div class="container mx-auto max-w-6xl px-6">
-            <div class="rounded-2xl p-8 md:p-10 text-white reveal"
-                 style="background: linear-gradient(135deg, #07171b, #12343c);">
-                <h2 class="font-display text-2xl md:text-3xl font-bold mb-3">从 GitHub 开始</h2>
-                <p class="text-white/65 mb-6 max-w-2xl leading-relaxed">
-                    仓库含界面、服务脚本、截图与运行说明。登录后在本机或自建环境打开分类池或 VOC 目录即可整理。
-                </p>
-                <div class="flex flex-wrap gap-3">
-                    <a href="https://github.com/yinshunyao/hipp-samples" target="_blank" rel="noopener noreferrer"
-                       class="btn-jade inline-flex items-center gap-2 px-5 py-3 rounded-lg font-semibold text-[14px]">
-                        <i class="fab fa-github" aria-hidden="true"></i>yinshunyao/hipp-samples
-                    </a>
-                    <a href="https://github.com/yinshunyao/hipp-samples/releases" target="_blank" rel="noopener noreferrer"
-                       class="btn-ghost inline-flex items-center px-5 py-3 rounded-lg font-semibold text-[14px]">Releases</a>
-                    <a href="https://github.com/yinshunyao/hipp-samples/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer"
-                       class="btn-ghost inline-flex items-center px-5 py-3 rounded-lg font-semibold text-[14px]">v0.2.0</a>
+        </section>
+        <section class="block">
+            <div class="wrap split">
+                <div>
+                    <div class="title reveal"><p class="kicker">Features</p><h2>在原目录整理样本</h2></div>
+                    <p class="lead">分类样本和整图标注可以分别管理。切换任务时保留进度，无需反复移动或复制训练文件。</p>
+                </div>
+                <div class="strengths">
+                    <article class="feature reveal">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+                        <div><h3>原地筛选</h3><p>从分类池选入 Gallery，也可以随时取消选入，原始文件路径不变。</p></div>
+                    </article>
+                    <article class="feature reveal">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9l10 10-9 9L3 12zM8 8h.2"/></svg>
+                        <div><h3>改类与姿态拆分</h3><p>修正类别，或按背面、腹面、侧面拆分子类。</p></div>
+                    </article>
+                    <article class="feature reveal">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l3 2"/></svg>
+                        <div><h3>软删除与恢复</h3><p>从训练视图中隐藏坏样本，磁盘文件保留，方便回看和恢复。</p></div>
+                    </article>
+                    <article class="feature reveal">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a9 3.5 0 1 0 18 0A9 3.5 0 1 0 3 6v12a9 3.5 0 1 0 18 0V6M3 12a9 3.5 0 1 0 18 0"/></svg>
+                        <div><h3>接续上次进度</h3><p>用 SQLite 保存标记与目录索引，需要时才重新扫描。</p></div>
+                    </article>
+                    <article class="feature reveal">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10M7 19h10M5 7v10M19 7v10M3 3h4v4H3zM17 3h4v4h-4zM3 17h4v4H3zM17 17h4v4h-4z"/></svg>
+                        <div><h3>整图框标注</h3><p>读取 VOC 标注后增删或调整检测框。先保存到库，手动写回时才修改 XML 文件。</p></div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <footer class="pt-10 pb-6 text-[#9bb0ab]" style="background: var(--ink);">
-        <div class="container mx-auto max-w-6xl px-6 text-center text-sm space-y-2">
-            <p>
-                <a href="/" class="text-[#c5d4d0] hover:text-white no-underline">成都智臻善算科技有限公司</a>
-                · 开源宣传页 <span class="text-[var(--jade-bright)]">/samples/</span>
-            </p>
-            <p>
-                <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"
-                   style="color: #c5d4d0; text-decoration: none;">蜀ICP备2024076719号-1</a>
-            </p>
+        </section>
+        <section class="block showcase">
+            <div class="wrap">
+                <div class="title reveal"><p class="kicker">Product tour</p><h2>界面一览</h2></div>
+                <div class="tour">
+                    <article class="reveal">
+                        <img src="../site-media/samples-gallery.jpg" alt="类进度与单图操作" width="1600" height="1000" loading="lazy">
+                        <div><span class="number">01</span><h3>类进度与单图操作</h3><p>侧栏列出每类样本总量与已选数，逐张选入、改类、拆分或删除。</p></div>
+                    </article>
+                    <article class="reveal">
+                        <img src="../site-media/samples-pagination.jpg" alt="整页操作与翻页" width="1600" height="1000" loading="lazy">
+                        <div><span class="number">02</span><h3>整页操作与翻页</h3><p>批量选入或拆分当前页的样本，输入页码跳到指定位置。</p></div>
+                    </article>
+                    <article class="reveal">
+                        <img src="../site-media/samples-annotate.jpg" alt="整图框标注" width="1600" height="1000" loading="lazy">
+                        <div><span class="number">03</span><h3>整图框标注</h3><p>在画布上调整检测框，在右侧核对类别。保存到库与写回 VOC 分开操作。</p></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="block download">
+            <div class="wrap">
+                <h2>在本机或服务器上运行</h2>
+                <p>hipp-samples 是开源自建工具。源码、运行说明和发布版本均在 GitHub 提供。</p>
+                <div class="actions">
+                    <a href="https://github.com/yinshunyao/hipp-samples" target="_blank" rel="noopener noreferrer" class="btn primary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 5.9 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>yinshunyao/hipp-samples</a>
+                    <a href="https://github.com/yinshunyao/hipp-samples/releases" target="_blank" rel="noopener noreferrer" class="btn secondary">全部版本</a>
+                    <a href="https://github.com/yinshunyao/hipp-samples/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer" class="jump">v0.2.0<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <a href="/">成都智臻善算科技有限公司</a>
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2024076719号-1</a>
         </div>
     </footer>
-
     <script>
         var revealEls = document.querySelectorAll('.reveal');
         if ('IntersectionObserver' in window) {
+            document.body.classList.add('motion-ready');
             var io = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
                     if (entry.isIntersecting) {
