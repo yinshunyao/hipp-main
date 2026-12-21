@@ -9,7 +9,7 @@
 
 线上站点：`http://hipp.site/`。现网部署目录为 `company/`（含 `index.html`、`samples/`、`site-media/`）。
 
-当前版本：`v0.1.0`。English notes: `doc/RELEASE_NOTES_v0.1.0.md`。中文：`doc/发版说明-v0.1.0.md`。
+当前版本：`v0.1.1`。English notes: `doc/RELEASE_NOTES_v0.1.1.md`。中文：`doc/发版说明-v0.1.1.md`。
 
 设计与口径说明见 `doc/主页说明.md`。
 
